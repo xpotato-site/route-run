@@ -1,0 +1,35 @@
+.route-run {
+  --route-accent: #205c4b;
+  --route-muted: #495b55;
+  --route-border: #bdc9c2;
+  max-inline-size: 39rem;
+  margin-inline: auto;
+  padding: max(1rem, env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left));
+  font: 1rem/1.55 system-ui, sans-serif;
+  color: #182921;
+  overflow-wrap: anywhere;
+}
+.route-run *, .route-run { box-sizing: border-box; }
+.route-run h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2rem); }
+.route-run .note { color: var(--route-muted); margin: .4rem 0 1.2rem; }
+.route-run .plan {
+  border-block: 1px solid var(--route-border);
+  padding: 1rem .4rem;
+  margin-block: 1.25rem;
+}
+.route-run h2 { margin: 0; font-size: 1rem; }
+.route-run .distance { margin: 0; color: var(--route-accent); font-size: clamp(2.25rem, 8vw, 3.25rem); font-weight: 650; font-variant-numeric: tabular-nums; }
+.route-run .distance small { font-size: 1.1rem; }
+.route-run .direction { margin: 0; min-block-size: 3.2em; }
+.route-run svg { display: block; inline-size: 100%; block-size: 9rem; margin-top: .5rem; }
+.route-run .road { stroke: #b4c3ba; stroke-width: 1.5; }
+.route-run .trail { fill: none; stroke: var(--route-accent); stroke-width: 3; stroke-linejoin: round; }
+.route-run circle { fill: #fff; stroke: #52655a; stroke-width: 1.5; }
+.route-run text { fill: #21372b; font: 8px system-ui, sans-serif; }
+.route-run form { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.route-run label { display: grid; min-inline-size: 0; gap: .25rem; }
+.route-run [hidden] { display: none; }
+.route-run :is(select, input, button) { min-height: 44px; inline-size: 100%; min-inline-size: 0; border: 1px solid var(--route-border); border-radius: .4rem; background: #fff; color: inherit; padding-inline: .65rem; font: inherit; }
+.route-run button { grid-column: 1/-1; background: var(--route-accent); color: #fff; font-weight: 600; cursor: pointer; }
+.route-run :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.route-run button:focus-visible { outline-color: var(--route-accent); }

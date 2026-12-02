@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ランニングの経路計画</title>
+  <link rel="stylesheet" href="src/run.css">
+  <script defer src="src/routes.js"></script>
+  <script defer src="src/view.js"></script>
+</head>
+<body>
+  <main class="route-run">
+    <h1>ランニングの経路計画</h1>
+    <p class="note">合成道路での試作。実際の道案内には使えません。</p>
+    <noscript>経路を計算するには JavaScript を有効にしてください。</noscript>
+    <section class="plan" aria-labelledby="result-title">
+      <h2 id="result-title">計画距離</h2>
+      <div role="status" aria-live="polite" aria-atomic="true">
+        <p class="distance"><span id="distance">—</span> <small id="unit">km</small></p>
+        <p class="direction" id="directions">計算待ち</p>
+      </div>
+      <svg id="map" viewBox="0 0 250 120" aria-hidden="true" focusable="false"></svg>
+    </section>
+    <form aria-label="経路条件">
+      <label>経路の形
+        <select id="mode">
+          <option value="loop">周回</option>
+          <option value="via">順序つき経由地</option>
+          <option value="roundtrip">往復</option>
+        </select>
+      </label>
+      <label id="target-field">目安の距離（km）
+        <input id="target" type="number" inputmode="decimal" min="0.1" step="0.1" value="1.5">
+      </label>
+      <label id="first-field" hidden>経由地 1<select id="first"></select></label>
+      <label id="second-field" hidden>経由地 2<select id="second"></select></label>
+      <label id="end-field" hidden><span id="end-label">目的地</span><select id="end"></select></label>
+      <button type="submit">経路を計算</button>
+    </form>
+    <p class="note">出発は広場。周回は目安の ±20% の中で、同じ道を繰り返さない候補を優先します。</p>
+  </main>
+</body>
+</html>
